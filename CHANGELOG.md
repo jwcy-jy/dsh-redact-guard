@@ -18,7 +18,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- `files` now lists only paths that exist: `lib/`, `docs/`,
+- `files` now lists only paths that exist: `lib/`, `test/`, `docs/`,
   `cordis.patch.yml`, `README.md`, `CHANGELOG.md`, `LICENSE`. The previous
   `src/*.ts` and `lib/*.d.ts` globs had no matching files.
 - `exports` uses conditional `{ types, default }` entries for `.` and
@@ -28,6 +28,11 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Fixed
 
 - `types` no longer resolves to a non-existent path.
+- `engines.dsh` moved from `dsh.engines.dsh` (ignored — `DshManifest` only
+  accepts `manifestVersion` / `bundle` / `profile` / `client`) to the top-level
+  `engines.dsh`, alongside `engines.node`.
+- `.gitattributes` normalizes line endings so the published tarball is
+  byte-identical across platforms.
 
 ## [0.1.0] - 2026-11-29
 

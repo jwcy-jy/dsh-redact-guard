@@ -29,8 +29,12 @@ Copy-Item D:\deepseek-harness\dsh-sec-redactor `
 合成进依赖树；profile 根 `profiles/desktop/cordis.yml` 本身是刻意留空的 entry list。
 运行中往 node_modules 里塞东西不会热生效。
 
-`package.json` 声明的适用范围：`dsh >=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-alpha.1 <0.2.1`。
-该声明是**兼容性声明**，宿主安装器与加载器不会强制校验。
+`package.json` 的 `engines.dsh` 声明：`>=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-alpha.1 <0.2.1`
+（`engines.node` 为 `>=20`）。该声明是**兼容性声明**，宿主安装器与加载器不会强制校验。
+
+> 字段位置：`engines.dsh` 在**顶层 `engines`** 下，和 `engines.node` 并列 —— 不在 `dsh` 块里。
+> `dsh` 块只接受 `manifestVersion` / `bundle` / `profile` / `client`（见
+> `@deepseek-ai/dsh-package-manifest` 的 `DshManifest`），写错位置会被静默忽略。
 
 ---
 
