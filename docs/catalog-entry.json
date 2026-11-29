@@ -1,10 +1,10 @@
 {
-  "id": "dsh-sec-redactor",
-  "name": "dsh-sec-redactor",
+  "id": "dsh-redact-guard",
+  "name": "dsh-redact-guard",
   "displayName": "Sec Redactor（透明脱敏）",
   "summary": "在工具结果进入模型之前、以及每次 LLM 请求发出之前，对文本做规则化脱敏：API key、token、私钥块、URL 内嵌凭据、Authorization 头、身份证、手机号、银行卡、邮箱、家目录路径，共 17 条规则、默认启用 13 条。命中的原文只留在进程内存，落盘台账只记规则名与脱敏后的片段。",
   "description": "两个注入点：tools/post-execute（工具执行完、结果进入模型前）与 agent/pre-step（每次请求发出前）。走宿主 waterfall 契约，命中后重建 content 通道并把原结果降级为派生值，绝不把 content 与 value 同时塞进 PostToolDecision。审计台账为 JSONL，每行 {ts,kind,tool|agent+turn+step,rules,count,samples[≤5]}，append 走串行链且 catch 静默——台账坏了也不能打断 agent 循环。配置六键：enabled / audit / auditDir / skipTools / redactToolContent / redactPreStep。零依赖、纯 ESM，Node >=20。",
-  "homepage": "https://github.com/jwcy-jy/dsh-sec-redactor",
+  "homepage": "https://github.com/jwcy-jy/dsh-redact-guard",
   "latestVersion": "0.1.1",
   "license": "MIT",
   "categories": [
@@ -20,7 +20,7 @@
     "observability"
   ],
   "repository": {
-    "url": "https://github.com/jwcy-jy/dsh-sec-redactor"
+    "url": "https://github.com/jwcy-jy/dsh-redact-guard"
   },
   "installSource": {
     "kind": "github",
@@ -28,7 +28,7 @@
   },
   "package": {
     "registry": "npm",
-    "name": "dsh-sec-redactor"
+    "name": "dsh-redact-guard"
   },
   "publisher": {
     "name": "jwcy-jy",

@@ -1,5 +1,5 @@
 /**
- * Type surface for dsh-sec-redactor's rule engine.
+ * Type surface for dsh-redact-guard's rule engine.
  * Mirrors lib/redactor.js — keep both in sync when adding rules.
  */
 

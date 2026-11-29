@@ -1,5 +1,5 @@
 /**
- * Type surface for the dsh-sec-redactor plugin entry (lib/index.js).
+ * Type surface for the dsh-redact-guard plugin entry (lib/index.js).
  *
  * The plugin registers two Cordis effects inside `apply(ctx)`:
  *  - `tools/post-execute`  (waterfall) — redacts tool results before they
@@ -23,7 +23,7 @@ export interface RedactorConfig {
   audit?: boolean;
   /**
    * Directory holding `ledger.jsonl`.
-   * Default `$DSH_HOME/dsh-sec-redactor` (or `~/.dsh/dsh-sec-redactor`).
+   * Default `$DSH_HOME/dsh-redact-guard` (or `~/.dsh/dsh-redact-guard`).
    */
   auditDir?: string;
   /**
@@ -86,7 +86,7 @@ export declare const name: string;
 export declare const inject: Array<'tools' | 'agents'>;
 
 /**
- * Activate the plugin. Reads `$DSH_HOME/dsh-sec-redactor.settings.json` for
+ * Activate the plugin. Reads `$DSH_HOME/dsh-redact-guard.settings.json` for
  * defaults, then applies `inputConfig` on top (input wins per key).
  */
 export declare function apply(ctx: PluginContext, inputConfig?: RedactorConfig): void;

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `dsh-sec-redactor` are documented here.
+All notable changes to `dsh-redact-guard` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -47,9 +47,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `tools/post-execute` hook: redacts tool results (both `content` and `value`
   channels) before they enter model context.
 - `agent/pre-step` hook: redacts user messages before every LLM request.
-- JSONL audit ledger at `$DSH_HOME/dsh-sec-redactor/ledger.jsonl` — records
+- JSONL audit ledger at `$DSH_HOME/dsh-redact-guard/ledger.jsonl` — records
   rule id, label and replacement only, never the original secret.
-- Settings file `$DSH_HOME/dsh-sec-redactor.settings.json`; per-key override
+- Settings file `$DSH_HOME/dsh-redact-guard.settings.json`; per-key override
   via plugin `inputConfig` (`enabled`, `audit`, `auditDir`, `skipTools`,
   `redactToolContent`, `redactPreStep`).
 - `describe()` for settings UIs and CLI listing.

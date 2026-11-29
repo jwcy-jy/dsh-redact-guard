@@ -57,7 +57,7 @@ const check = (label, fn) => {
 const { ctx } = makeCtx();
 apply(ctx, { auditDir: path.join(tmp, 'audit') });
 
-check('plugin exports a name', () => assert.equal(name, 'dsh-sec-redactor'));
+check('plugin exports a name', () => assert.equal(name, 'dsh-redact-guard'));
 check('inject lists tools + agents', () => assert.deepEqual(inject, ['tools', 'agents']));
 check('two listeners registered', () => assert.equal(ctx.registered.length, 2));
 check('listener events are the documented waterfalls', () =>

@@ -1,4 +1,4 @@
-# dsh-sec-redactor — bundle patch row, shipped inside the package.
+# dsh-redact-guard — bundle patch row, shipped inside the package.
 #
 # The profile root cordis.yml stays an empty entry list; the tree is composed
 # as patches: each bundle listed in package.json's dsh.profile.bundles
@@ -8,6 +8,6 @@
 # declaration is needed. Format matches the installed dsh-tokenbank row.
 
 - insert:
-    - id: dsh-sec-redactor
-      name: "dsh-sec-redactor"
+    - id: dsh-redact-guard
+      name: "dsh-redact-guard"
       config: {}

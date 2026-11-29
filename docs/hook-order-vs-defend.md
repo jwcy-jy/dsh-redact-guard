@@ -1,4 +1,4 @@
-# dsh-defend × dsh-sec-redactor：hook 层序与规则重叠梳理
+# dsh-defend × dsh-redact-guard：hook 层序与规则重叠梳理
 
 日期 2026-11-29 · 状态：**方案已定并落盘（profile 根整行覆盖）· 等宿主重启后复测**
 修订记录：v1 假设「重排 bundles 顺序即可接管」→ 活宿主复测证伪；v2（本文）改为
@@ -15,7 +15,7 @@
 dsh-defend: secret 命中(规则 ghp-token 于工具参数);扫描 3484 字符
 ```
 
-而 dsh-sec-redactor 的既定职责正是「密钥进上下文前先替换为 `[REDACTED:type]`」。
+而 dsh-redact-guard 的既定职责正是「密钥进上下文前先替换为 `[REDACTED:type]`」。
 同一规则在两侧各自存在，defend 的 block 抢在 redactor 之前，导致工具直接失败
 而不是「放行 + 脱敏」。
 
@@ -23,7 +23,7 @@ dsh-defend: secret 命中(规则 ghp-token 于工具参数);扫描 3484 字符
 
 ### 2.1 两侧实际订阅的 hook
 
-dsh-sec-redactor `src/index.ts`：
+dsh-redact-guard `src/index.ts`：
 
 - `tools/post-execute`（L155）：对 `data.result` 的 textBlocks 做就地脱敏，返回
   `{ ...ctx.execution, data: { ...ctx.execution.data, result } }`。
@@ -184,11 +184,11 @@ items=49，`dsh-defend` 条目恰好 1 个，解析出的 config 与上块一致
 ### 5.2 bundles 顺序（v1 改动，保留但对入参无效）
 
 `D:\dsh\profiles\desktop\package.json` → `dsh.profile.bundles` 已把
-`dsh-sec-redactor` 置于 `dsh-defend` 之前。此项**只影响结果侧的 post/pre-step 链**：
+`dsh-redact-guard` 置于 `dsh-defend` 之前。此项**只影响结果侧的 post/pre-step 链**：
 redactor 先脱敏、defend 后看到占位文本，仍是想要的语义，保留。
 备份 `package.json.bak-20261129-sec-redactor`；
 defend 自带补丁备份 `node_modules\dsh-defend\cordis.patch.yml.bak-20261129-sec-redactor`；
-Junction `node_modules\dsh-sec-redactor` → `D:\deepseek-harness\dsh-sec-redactor` 未动。
+Junction `node_modules\dsh-redact-guard` → `D:\deepseek-harness\dsh-redact-guard` 未动。
 
 ## 6. 复测结果（实测，2026-11-29 15:09–15:19）
 
@@ -230,7 +230,7 @@ Junction `node_modules\dsh-sec-redactor` → `D:\deepseek-harness\dsh-sec-redact
 
 - defend 处于 `disabled`：**入参侧与结果侧的 defend 拦截全部摘除**（secret / injection /
   jailbreak / 递归删除门禁一并失效）。
-- 脱敏 100% 由 **dsh-sec-redactor 的 `tools/post-execute` 结果侧**承担；入参侧不存在
+- 脱敏 100% 由 **dsh-redact-guard 的 `tools/post-execute` 结果侧**承担；入参侧不存在
   任何阻断者。
 - 若将来要「入参阻断 + 结果脱敏」共存，必须回到 §5.1 那条精细 override（只摘 secret
   阻断、保留 injection/jailbreak 的 `ask`），并额外解决第 4 项的 `toolNames` 白名单问题。

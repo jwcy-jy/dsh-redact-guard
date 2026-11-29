@@ -1,4 +1,4 @@
-# dsh-sec-redactor
+# dsh-redact-guard
 
 DSH 的安全插件：**在文本变成"模型可见"之前做规则化脱敏**，并留一份不含原文的审计台账。
 
@@ -14,18 +14,18 @@ DSH 的安全插件：**在文本变成"模型可见"之前做规则化脱敏**�
 
 ```powershell
 cd D:\deepseek-harness\profiles\desktop
-npm install dsh-sec-redactor
+npm install dsh-redact-guard
 ```
 
 或者从本地目录整体拷进去：
 
 ```powershell
-Copy-Item D:\deepseek-harness\dsh-sec-redactor `
-          D:\deepseek-harness\profiles\desktop\node_modules\dsh-sec-redactor -Recurse -Force
+Copy-Item D:\deepseek-harness\dsh-redact-guard `
+          D:\deepseek-harness\profiles\desktop\node_modules\dsh-redact-guard -Recurse -Force
 ```
 
 然后**重启 DSH**。装配期 `applyDependencyPatches` 会读各包的 `dsh.bundle.patch`，把
-`cordis.patch.yml` 里那行 `- insert: [{id: dsh-sec-redactor, name: dsh-sec-redactor}]`
+`cordis.patch.yml` 里那行 `- insert: [{id: dsh-redact-guard, name: dsh-redact-guard}]`
 合成进依赖树；profile 根 `profiles/desktop/cordis.yml` 本身是刻意留空的 entry list。
 运行中往 node_modules 里塞东西不会热生效。
 
@@ -143,14 +143,14 @@ would make the transcript useless"。
 
 配置有两个来源，`inputConfig`（宿主传入）优先于 settings 文件：
 
-settings 文件路径 = **`$DSH_HOME/dsh-sec-redactor.settings.json`**，
+settings 文件路径 = **`$DSH_HOME/dsh-redact-guard.settings.json`**，
 其中 `DSH_HOME = process.env.DSH_HOME || ~/.dsh`。文件不存在或 JSON 解析失败都当作 `{}`。
 
 | 键 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `enabled` | string[] | — | **规则 id 数组**（不是布尔）。给了非空数组就用它，否则回落到 `DEFAULT_ENABLED` |
 | `audit` | boolean | `true` | 是否写台账 |
-| `auditDir` | string | `$DSH_HOME/dsh-sec-redactor` | 台账目录，文件名固定 `ledger.jsonl` |
+| `auditDir` | string | `$DSH_HOME/dsh-redact-guard` | 台账目录，文件名固定 `ledger.jsonl` |
 | `skipTools` | string[] | `[]` | 按工具名**小写子串**匹配跳过脱敏（如公网 diff、日志 tail 之类需要原文的工具） |
 | `redactToolContent` | boolean | `true` | 关掉 `tools/post-execute` 这条路径 |
 | `redactPreStep` | boolean | `true` | 关掉 `agent/pre-step` 这条路径 |
@@ -170,7 +170,7 @@ settings 文件路径 = **`$DSH_HOME/dsh-sec-redactor.settings.json`**，
 
 ## 审计台账
 
-默认路径：`$DSH_HOME\dsh-sec-redactor\ledger.jsonl`（JSON Lines，一行一条）。
+默认路径：`$DSH_HOME\dsh-redact-guard\ledger.jsonl`（JSON Lines，一行一条）。
 写入走串行 promise 链 + 首次 `mkdir(recursive)`，**任何写失败都静默吞掉**，绝不影响 agent 回合。
 
 两种条目：
@@ -210,7 +210,7 @@ settings 文件路径 = **`$DSH_HOME/dsh-sec-redactor.settings.json`**，
 完全离线，不需要重启宿主，用 stub ctx 驱动：
 
 ```powershell
-cd D:\deepseek-harness\dsh-sec-redactor
+cd D:\deepseek-harness\dsh-redact-guard
 node test/smoke.mjs    # 22 passed, 0 failed —— 规则引擎本身
 node test/hook.mjs     # 38 passed, 0 failed —— 集成层（两个注入点 + 配置语义 + 台账 + describe）
 ```
@@ -231,7 +231,7 @@ node test/hook.mjs     # 38 passed, 0 failed —— 集成层（两个注入点 
 ## 结构
 
 ```
-dsh-sec-redactor/
+dsh-redact-guard/
 ├── package.json          # 普通包 + dsh.bundle.patch 指向 cordis.patch.yml
 ├── cordis.patch.yml      # profile patch：insert 一个 host-half entry
 ├── README.md
