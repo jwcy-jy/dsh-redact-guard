@@ -12,8 +12,6 @@
  * across the declared `dsh.engines` range without host type imports.
  */
 
-import type { RedactionHit } from './redactor.js';
-
 /** Persisted / inline settings for the plugin. */
 export interface RedactorConfig {
   /**
