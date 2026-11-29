@@ -1,0 +1,6 @@
+# Normalize line endings so the published tarball is identical on any OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.tgz binary

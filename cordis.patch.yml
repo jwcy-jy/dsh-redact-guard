@@ -1,0 +1,13 @@
+# dsh-sec-redactor — bundle patch row, shipped inside the package.
+#
+# The profile root cordis.yml stays an empty entry list; the tree is composed
+# as patches: each bundle listed in package.json's dsh.profile.bundles
+# contributes its own cordis.patch.yml (via the `dsh.bundle.patch` marker),
+# then --patch overlays. This row loads the package's main entry as the host
+# half (a plain Cordis plugin). There is no browser half, so no `dsh.client`
+# declaration is needed. Format matches the installed dsh-tokenbank row.
+
+- insert:
+    - id: dsh-sec-redactor
+      name: "dsh-sec-redactor"
+      config: {}

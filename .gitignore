@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build / pack output
+*.tgz
+dist/
+build/
+
+# DSH runtime artifacts — a redaction ledger and settings file may contain
+# machine-specific paths or (for skipTools) tool names. Never commit them.
+ledger.jsonl
+*.settings.json
+.dsh/
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+
+# editor & OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# logs
+*.log
+npm-debug.log*
