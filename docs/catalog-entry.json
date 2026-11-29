@@ -24,7 +24,7 @@
   },
   "installSource": {
     "kind": "github",
-    "commit": "54f9c08e9a092821345f4f1ff43b2c9d1f16f7e9"
+    "commit": "cef2ff93360ecbbed7856a5873d807b098a70f33"
   },
   "package": {
     "registry": "npm",
@@ -46,5 +46,5 @@
       "dsh >=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-alpha.1 <0.2.1"
     ]
   },
-  "updatedAt": "2026-11-29T07:46:29.961Z"
+  "updatedAt": "2026-11-29T07:47:11.954Z"
 }
