@@ -1,9 +1,18 @@
-# 发布与收录清单（需人工执行）
+# 发布与收录清单
+
+## 进度
+
+| 步骤 | 状态 |
+| --- | --- |
+| GitHub 仓库 | ✅ 已建 https://github.com/jwcy-jy/dsh-redact-guard |
+| main + tag 推送 | ✅ `main` = `fe32517`，tag `v0.1.1` |
+| 市场收录 PR | ✅ 已开 https://github.com/skillpie/dsh-plugins/pull/1 |
+| npm 发布 | ⏳ 卡在登录，需在浏览器完成 npm 授权 |
 
 发布件已就绪：`dsh-redact-guard@0.1.1`。
 目录：`D:\deepseek-harness\dsh-redact-guard`（已从 `dsh-sec-redactor` 改名）。
 
-以下三步都需要**你自己的凭据**，只能由你执行。
+npm 发布需要**你自己的 npm 账号**，只能由你授权。
 
 ---
 
