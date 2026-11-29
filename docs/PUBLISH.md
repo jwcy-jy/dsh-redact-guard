@@ -1,6 +1,8 @@
 # 发布与收录清单（需人工执行）
 
-发布件已就绪：`dsh-redact-guard@0.1.1`，工作树 clean，HEAD = `c75eccf`。
+发布件已就绪：`dsh-redact-guard@0.1.1`。
+目录：`D:\deepseek-harness\dsh-redact-guard`（已从 `dsh-sec-redactor` 改名）。
+
 以下三步都需要**你自己的凭据**，只能由你执行。
 
 ---
@@ -8,6 +10,7 @@
 ## 1. npm 发布
 
 本机当前状态：`npm whoami --registry=https://registry.npmjs.org` → `ENEEDAUTH`。
+包名 `dsh-redact-guard` 在 npm 上**当前未被占用**（`npm view dsh-redact-guard version` → E404）。
 
 ```powershell
 cd D:\deepseek-harness\dsh-redact-guard
@@ -18,7 +21,7 @@ npm login --registry=https://registry.npmjs.org
 # 确认身份，必须是 dsh-redact-guard 的 owner
 npm whoami --registry=https://registry.npmjs.org
 
-# 干跑一次，核对 13 个文件都在
+# 干跑一次，核对 14 个文件都在
 npm publish --dry-run
 
 # 正式发布（publishConfig.access=public，无需再带 --access）
@@ -39,16 +42,18 @@ cd D:\deepseek-harness\profiles\desktop
 npm install dsh-redact-guard
 ```
 
-> 如果 npm 上 `dsh-redact-guard` 这个名字已被别人占用，改 `package.json` 的 `name`
-> （例如 `@jwcy-jy/dsh-redact-guard`）后重新 `npm pack` + `npm publish`，
-> 并同步 `docs/catalog-entry.json` 里的 `package.name`。
+> 万一发布前发现名字被抢，改 `package.json` 的 `name`（例如 `@jwcy-jy/dsh-redact-guard`）
+> 后重新 `npm pack` + `npm publish`，并同步 `docs/catalog-entry.json` 与
+> `docs/skillpie-entry.json` 里的 `package` / `package.name`。
 
 ---
 
 ## 2. GitHub 仓库
 
 `package.json` 里的 repository / homepage / bugs 都指向
-`https://github.com/jwcy-jy/dsh-redact-guard`，仓库**尚未创建**。本机没有 `gh` CLI。
+`https://github.com/jwcy-jy/dsh-redact-guard`，仓库**尚未创建**。本机没有 `gh` CLI，
+且 `git clone/fetch` 到 github.com 会被 reset（`Recv failure: Connection was reset`），
+只有 `api.github.com` 通 —— 所以 push 前先确认网络，必要时挂代理。
 
 网页建空仓库（不要勾 README / .gitignore / LICENSE），然后：
 
@@ -56,35 +61,58 @@ npm install dsh-redact-guard
 cd D:\deepseek-harness\dsh-redact-guard
 git remote add origin https://github.com/jwcy-jy/dsh-redact-guard.git
 git push -u origin main
-git push origin --tags   # 如果之后打了 tag
-```
-
-建议顺手打 tag：
-
-```powershell
 git tag -a v0.1.1 -m "dsh-redact-guard 0.1.1"
 git push origin v0.1.1
 ```
 
 ---
 
-## 3. 市场收录
+## 3. 市场收录（skillpie/dsh-plugins）
 
-`docs/catalog-entry.json` 是按
-`dsh-community-market/docs/schemas/catalog-provider-page.schema.json`（`schemaVersion 1.0.0`）
-写的单条 item，已用 ajv（draft 2020 + ajv-formats）验证通过。
+收录入口是仓库里的 **`dsh-plugins-plugin/plugins.json`**（不是目录清单，也不是
+`catalog-provider-page.schema.json` 那套）。该文件 `entries[]` 每项字段：
 
-`installSource.commit` 目前钉在 `4435491a8350bc1226424e8c2a7fdddcc1ec0647`
-（**push 到 GitHub 之后**这个 commit 才真实可达）。若之后又改了代码，需要同步更新这个 SHA：
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `package` | ✅ | npm 包名 |
+| `title` | ✅ | 中文名，插件页标题 |
+| `description` | 建议 | 中文一句话简介 |
+| `version` | 建议 | 之后由日更 Actions / `publish_npm.sh` 自动对齐 npm latest |
+| `tags` | 建议 | ≤8 个 |
+| `homepage` | 建议 | 项目主页 |
+| `author` | 建议 | npm 用户名 |
+| `category` | 可选 | 见下 |
+| `descriptionEn` / `stars` / `downloads` / `icon` / `screenshots` | 自动 | 由 `node scripts/enrich.mjs` 补齐 |
+
+现有 10 条 entry 的 `category` 取值：`model` / `remote` / `skill` / `mail` /
+`database` / `git` / `browser` / `terminal` / `productivity` / `session`。
+本插件用 **`security`**（首个该分类，若对方不收新分类就退到 `session`）。
+
+待贴入的条目已写好在 **`docs/skillpie-entry.json`**，直接复制那个对象追加到
+`entries` 数组末尾即可。
+
+两条提交路径：
+
+**A. 网页 PR（本机网络最省事）**
+
+1. 打开 `https://github.com/skillpie/dsh-plugins/edit/main/dsh-plugins-plugin/plugins.json`
+2. 在 `entries` 数组末尾粘贴 `docs/skillpie-entry.json` 的对象（去掉 `$comment` 字段）
+3. 提交 → GitHub 自动 fork + 开 PR，标题写 `feat: add dsh-redact-guard`
+
+**B. 本地 clone（需要能连通 github.com）**
 
 ```powershell
-cd D:\deepseek-harness\dsh-redact-guard
-git rev-parse HEAD
-# 把结果填进 docs/catalog-entry.json 的 installSource.commit
+git clone --depth 1 https://github.com/skillpie/dsh-plugins.git
+cd dsh-plugins
+# 编辑 dsh-plugins-plugin/plugins.json，追加 docs/skillpie-entry.json 的对象
+node scripts/enrich.mjs            # 补齐 version/stars/downloads/descriptionEn
+git checkout -b feat/add-dsh-redact-guard
+git commit -am "feat: add dsh-redact-guard"
+git push -u origin feat/add-dsh-redact-guard
 ```
 
-提交收录 PR 时把 `catalog-entry.json` 的内容作为一条 item 放进对方仓库的目录清单即可。
-本机全盘搜不到 `skillpie` / `dsh-plugins` 的 checkout，需先 clone 或走网页 PR。
+> `docs/catalog-entry.json` 是**另一套**（`dsh-community-market` 的 catalog provider
+> 格式，`schemaVersion 1.0.0`），只有当对方要自建目录页时才用；skillpie 这个仓库不收它。
 
 ---
 
@@ -93,9 +121,10 @@ git rev-parse HEAD
 | 项目 | 结果 |
 | --- | --- |
 | `npm test` | smoke **22 passed / 0 failed**；hook **38 passed / 0 failed** |
-| `npm pack --dry-run --json` | **13 files**，33497 B packed / 86671 B unpacked |
-| tarball 真装 | `npm install ./dsh-redact-guard-0.1.1.tgz` → `added 1 package in 736ms` |
+| `npm pack --dry-run --json` | **14 files**，34961 B packed / 90017 B unpacked |
+| tarball 真装 | `npm install ./dsh-redact-guard-0.1.1.tgz` → `added 1 package` |
 | ESM 入口 | `import('dsh-redact-guard')` → `name=dsh-redact-guard`，`inject=["tools","agents"]` |
 | 子路径导出 | `import('dsh-redact-guard/redactor')` → `AKIA…`/`ghp_…` 均被替换为 `[REDACTED:*]` |
 | 类型消费 | `tsc --noEmit --strict --module nodenext` 消费 `.mts` → **exit 0** |
-| 市场 schema | ajv validate → `page.json valid` |
+| 市场 schema | `docs/catalog-entry.json` 经 ajv（draft 2020 + ajv-formats）validate → valid |
+| 命名查重 | 8 个候选名 + `dsh-sec-redactor` + `@jwcy-jy/dsh-sec-redactor` 全部 E404（FREE） |

@@ -149,7 +149,7 @@ defend `lib/secrets.js` vs redactor `lib/redactor.js`（17 条规则）：
 ```yaml
 - id: dsh-defend
   name: dsh-defend
-  config: # sec-redactor takeover override
+  config: # dsh-redact-guard takeover override
     enabled: true
     action: deny
     detection:
