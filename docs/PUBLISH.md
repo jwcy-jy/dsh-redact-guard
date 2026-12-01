@@ -6,10 +6,10 @@
 | --- | --- |
 | GitHub 仓库 | ✅ https://github.com/jwcy-jy/dsh-redact-guard （public，default `main`） |
 | main + tag 推送 | ✅ tag `v0.1.2` → `c2cd153` |
-| npm 发布 | ⚠️ npm 上仍为 `0.1.1`（maintainer `jycy_cy`，dist-tags `latest: 0.1.1`）；`0.1.2` 已在仓库就绪，本机无 npm token，待发布 |
+| npm 发布 | ✅ `0.1.2`（maintainer `jycy_cy`，dist-tags `latest: 0.1.2`，2026-12-01T10:35Z 发布） |
 | 市场收录 PR | 🟡 https://github.com/skillpie/dsh-plugins/pull/3 —— **open / mergeable=true**，+16 −0，仅改 `entries`；旧 PR #2 已于 2026-11-29T09:20:39Z 自行关闭，线上 `plugins.json` 仍 10 条、无本插件 ⇒ **等维护者合并** |
 
-发布件：`dsh-redact-guard@0.1.1`，tarball **15 files / 36.3 kB**；`0.1.2` 待发布，tarball **15 files / 37.5 kB**。
+发布件：`dsh-redact-guard@0.1.2`（latest），tarball **15 files / 37.7 kB packed / 96.1 kB unpacked**。`0.1.1` 为旧版本，其 tarball 含 14 处本机绝对路径，已被 `0.1.2` 取代。
 目录：`<本仓库路径>`（原名 `dsh-sec-redactor`，已改名）。
 
 ---
@@ -20,24 +20,24 @@
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | `0.1.1`（npm 上）；`0.1.2` 已就绪待发布 |
-| shasum | `5efaf62ea25006927aa8ef3c32225635cf186083` |
-| integrity | `sha512-c6tdQ+QA2JuGTXEJRtPRjdS2x+lwlL8zrXOEKPsXTW/VjuTUSlLXQRVsU7oZnsxoNs6bJdCFWD2G7b92fdAaoA==` |
-| 体积 | 36.3 kB packed / 15 files |
+| 版本 | `0.1.2`（npm `latest`） |
+| shasum | `21f9dd24cfa29d3cdd0d10e01edfc0a20e0251f4` |
+| integrity | `sha512-FF80nY7kB0w+C…oItnkvPssNzfg==` |
+| 体积 | 37.7 kB packed / 96.1 kB unpacked / 15 files |
 | 依赖 | 无（纯 ESM，零 runtime deps） |
 
 线上核验：
 
 ```powershell
-npm view dsh-redact-guard version          # 0.1.1
-npm view dsh-redact-guard dist.tarball
+npm view dsh-redact-guard version          # 0.1.2
+npm view dsh-redact-guard dist-tags        # { latest: '0.1.2' }
 npm view dsh-redact-guard maintainers
 ```
 
 真装验证（临时目录，与发布包一致）：
 
 ```powershell
-npm install dsh-redact-guard               # added 1 package，解析到 0.1.1
+npm install dsh-redact-guard               # added 1 package，解析到 0.1.2
 node -e "import('dsh-redact-guard').then(m=>console.log(m.name))"
 # → dsh-redact-guard
 ```
@@ -50,24 +50,47 @@ publishing"）。它**删不掉**：`npm unpublish` 与直接 `DELETE /-/rev/...
 `403 Granular access tokens that bypass two-factor authentication may not perform
 this action`（见 https://gh.io/npm-gat-bypass2fa-deprecation）。
 
-影响面为零：默认 `npm install` 与 `latest` dist-tag 都指向 `0.1.1`，占位版本只在
+影响面为零：默认 `npm install` 与 `latest` dist-tag 都指向 `0.1.2`，占位版本只在
 `npm view versions` 列表里可见。**决定不处理**。
 
-### 发布用 token 已从本机清除
+### 已发布 tarball 的脱敏状态
 
-`.npmrc` 已恢复为只有 registry 配置，token 行已删除，临时备份已删。
-（该 token 明文曾出现在对话历史中；npm 侧 DELETE token 接口对 bypass-2fa token
-本身也是 403，所以未能远程撤销 —— 它有效期至 `2027-02-27`，如需彻底作废，
-请在 https://www.npmjs.com/settings/jycy_cy/tokens 手动 Revoke。）
+| 版本 | tarball 内本机绝对路径 | 结论 |
+| --- | --- | --- |
+| `0.1.1` | **14 处**（README / docs/PUBLISH.md / docs/hook-order-vs-defend.md） | 已发布，无法修改，被 `0.1.2` 取代 |
+| `0.1.2` | **0 处** | 当前 `latest`，从 registry 拉包解包复验通过 |
 
-后续发新版：
+`0.1.2` 的发版前置检查固定三步（缺一不可）：`npm pack --dry-run` 看文件清单 →
+`npm pack` 出真实 tgz → **解包后**扫描绝对路径。只扫工作树会漏，因为 `files`
+白名单里包含 `docs/`。
+
+### 发布用 token 的处置
+
+`0.1.2` 发布时用的是一个**临时 userconfig**：在同一次 shell 调用内把
+`//registry.npmjs.org/:_authToken=<token>` 写进 `%TEMP%` 下的随机文件名，
+所有 npm 命令带 `--userconfig=<tmp>`，`finally` 块里 `Remove-Item` 删除。
+整个过程 token 不落 `~/.npmrc`、不进 git、不进日志，发布后 `Test-Path` 复验残留为
+`False`。
+
+历史遗留：早前那次发布（`0.1.1`）用的是 granular token，其明文曾出现在对话历史里，
+且带 `bypass_2fa`；npm 的 `DELETE /-/token/...` 对 bypass-2fa token 返回 403，未能
+远程撤销。如需彻底作废，请在
+https://www.npmjs.com/settings/jycy_cy/tokens 手动 Revoke 旧的 bypass-2fa token。
+
+后续发新版（同样走临时 userconfig，不把 token 写进任何持久文件）：
 
 ```powershell
 cd <本仓库路径>
 npm version patch          # 或 minor / major
-npm publish                # prepublishOnly 会先跑 npm test
+# 在同一次 pwsh 调用内建临时 userconfig，然后：
+npm publish --userconfig=$tmp --access=public
 git push --follow-tags
 ```
+
+> 坑：pwsh 里若设了 `$ErrorActionPreference='Stop'`，npm 往 stderr 写的
+> `npm notice ...` 会被当成 NativeCommandError 抛出，命令看起来「失败」但实际可能
+> 已发布成功。跑 npm 发布时不要设 `Stop`，用 `2>&1 | Out-String` 收全文后判
+> `$LASTEXITCODE`。
 
 ---
 
@@ -153,8 +176,9 @@ fork `skillpie/dsh-plugins` → `PUT /repos/jwcy-jy/dsh-plugins/contents/dsh-plu
 | 项目 | 结果 |
 | --- | --- |
 | `npm test` | smoke **22 passed / 0 failed**；hook **38 passed / 0 failed** |
-| `npm pack --dry-run --json` | **15 files**，36300 B packed |
-| tarball 真装 | `npm install dsh-redact-guard` → `added 1 package`，解析 0.1.1 |
+| `npm pack --dry-run --json` | **15 files**，37.7 kB packed / 96.1 kB unpacked |
+| tarball 真装 | `npm install dsh-redact-guard` → `added 1 package`，解析 **0.1.2** |
+| 线上 tarball 脱敏复验 | `npm pack dsh-redact-guard@0.1.2` 解包后扫本机路径 → **0 处**；BOM=0、U+FFFD=0 |
 | ESM 入口 | `import('dsh-redact-guard')` → `name=dsh-redact-guard`，`inject=["tools","agents"]` |
 | 子路径导出 | `import('dsh-redact-guard/redactor')` → `AKIA…`/`ghp_…` 均被替换为 `[REDACTED:*]` |
 | 类型消费 | `tsc --noEmit --strict --module nodenext` 消费 `.mts` → **exit 0** |
