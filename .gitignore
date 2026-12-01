@@ -17,6 +17,15 @@ ledger.jsonl
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+config.local.json
+
+# audit / scratch (contains masked scan output and raw paths)
+.audit/
+logs/
 
 # editor & OS noise
 .vscode/

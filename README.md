@@ -13,15 +13,15 @@ DSH 的安全插件：**在文本变成"模型可见"之前做规则化脱敏**�
 发布后可直接装进 profile：
 
 ```powershell
-cd D:\deepseek-harness\profiles\desktop
+cd <你的 DSH profile 目录>     # 例如 profiles\desktop
 npm install dsh-redact-guard
 ```
 
 或者从本地目录整体拷进去：
 
 ```powershell
-Copy-Item D:\deepseek-harness\dsh-redact-guard `
-          D:\deepseek-harness\profiles\desktop\node_modules\dsh-redact-guard -Recurse -Force
+Copy-Item <本仓库路径> `
+          <你的 DSH profile 目录>\node_modules\dsh-redact-guard -Recurse -Force
 ```
 
 然后**重启 DSH**。装配期 `applyDependencyPatches` 会读各包的 `dsh.bundle.patch`，把
@@ -115,7 +115,7 @@ return out;
 | `aws-secret-key` | `[REDACTED:aws-secret-key]` | 40 位 base64-ish 串，单独出现极易误伤；带 `flagPattern`（要求上下文出现 `aws`/`secret`/`AWS_SECRET_ACCESS_KEY`）才建议开 |
 | `bank-card` | `[REDACTED:card-number]` | 15–19 位连续数字在日志里遍地都是；`flagPattern` 要求出现 bank/card/银联/银行卡/卡号 |
 | `email` | `[REDACTED:email]` | 普通工程输出里到处都是，全打码会让记录没法读 |
-| `user-home-path` | `[REDACTED:user-path]` | 同上，`C:\Users\…` / `/home/…` 出现频率极高 |
+| `user-home-path` | `[REDACTED:user-path]` | 同上，`<用户家目录>` / `/home/…` 出现频率极高 |
 
 源码注释原话（`lib/redactor.js:138-143`）：这四条"fire constantly on ordinary engineering output and
 would make the transcript useless"。
@@ -210,7 +210,7 @@ settings 文件路径 = **`$DSH_HOME/dsh-redact-guard.settings.json`**，
 完全离线，不需要重启宿主，用 stub ctx 驱动：
 
 ```powershell
-cd D:\deepseek-harness\dsh-redact-guard
+cd <本仓库路径>
 node test/smoke.mjs    # 22 passed, 0 failed —— 规则引擎本身
 node test/hook.mjs     # 38 passed, 0 failed —— 集成层（两个注入点 + 配置语义 + 台账 + describe）
 ```

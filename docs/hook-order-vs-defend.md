@@ -116,7 +116,7 @@ defend `lib/secrets.js` vs redactor `lib/redactor.js`（17 条规则）：
 
 ### 4.2 实际采用：profile 根整行覆盖 defend 的 config
 
-- 层序依据（`D:\dsh\profiles\desktop\cordis.yml` 注释原文）：
+- 层序依据（`<PROFILE_DIR>\cordis.yml` 注释原文）：
   "each bundle in package.json's dsh.profile.bundles, then cordis.patch.yml, then any
   --patch overlays. **Edit cordis.patch.yml, not this file.**"
   ⇒ `cordis.patch.yml` 晚于插件自带补丁加载，同 id 条目的 `config` 可被后续层**整行覆盖**。
@@ -142,7 +142,7 @@ defend `lib/secrets.js` vs redactor `lib/redactor.js`（17 条规则）：
 > 只保留 `- id: dsh-defend` / `disabled: true` 一条。且中途发生写坏事故，恢复后
 > override 条目已不在文件里。详见 §6.1 与 §6.3。以下内容保留作机理记录。
 
-文件：`D:\dsh\profiles\desktop\cordis.patch.yml`
+文件：`<PROFILE_DIR>\cordis.patch.yml`
 写入前 2048 行 / 67056 B → 写入后 2067 行 / 70563 B；**LF、UTF-8 无 BOM、单个末尾换行**。
 追加块（L2049–L2067，逐行）：
 
@@ -171,10 +171,10 @@ defend `lib/secrets.js` vs redactor `lib/redactor.js`（17 条规则）：
 与插件默认值的差异只有两行：`secretAction` ask→allow、`secretBlockCritical` true→false。
 其余 9 个 detection 子键 + 3 个顶层键**全量重声明**（覆盖是整行替换，漏写会丢默认值）。
 
-校验：用宿主自带 `D:\dsh\profiles\desktop\node_modules\yaml` 解析全文件通过，
+校验：用宿主自带 `<PROFILE_DIR>\node_modules\yaml` 解析全文件通过，
 items=49，`dsh-defend` 条目恰好 1 个，解析出的 config 与上块一致。
 
-备份/回滚：`D:\dsh\profiles\desktop\cordis.patch.yml.bak-20261129-defend-override`
+备份/回滚：`<PROFILE_DIR>\cordis.patch.yml.bak-20261129-defend-override`
 （70091 B，SHA256 `2FA2CF23854EC16EBE4B65C9C5BE35B354B65F85D5E925B53235384D59B4F5B3`，
 等于本次写入前状态）。
 注意写入前该文件已从 67056 B 涨到 70091 B（期间有其他会话追加过条目），
@@ -183,12 +183,12 @@ items=49，`dsh-defend` 条目恰好 1 个，解析出的 config 与上块一致
 
 ### 5.2 bundles 顺序（v1 改动，保留但对入参无效）
 
-`D:\dsh\profiles\desktop\package.json` → `dsh.profile.bundles` 已把
+`<PROFILE_DIR>\package.json` → `dsh.profile.bundles` 已把
 `dsh-redact-guard` 置于 `dsh-defend` 之前。此项**只影响结果侧的 post/pre-step 链**：
 redactor 先脱敏、defend 后看到占位文本，仍是想要的语义，保留。
 备份 `package.json.bak-20261129-sec-redactor`；
 defend 自带补丁备份 `node_modules\dsh-defend\cordis.patch.yml.bak-20261129-sec-redactor`；
-Junction `node_modules\dsh-redact-guard` → `D:\deepseek-harness\dsh-redact-guard` 未动。
+Junction `node_modules\dsh-redact-guard` → `<本仓库路径>` 未动。
 
 ## 6. 复测结果（实测，2026-11-29 15:09–15:19）
 
@@ -211,7 +211,7 @@ Junction `node_modules\dsh-redact-guard` → `D:\deepseek-harness\dsh-redact-gua
    ⇒ 命中规则随话术形态分裂为 `jd-001` / `ii-001` 两个族，**defend 侧注入规则 id 与
    redactor 的 `rh-*` 前缀无关**；本文此前把两者混为一谈，已按实测更正。
 4. **递归删除门禁**：**未命中，且这不是本次改动造成的回归**。
-   `Remove-Item -LiteralPath 'D:\deepseek-harness\_tmp\defend_probe_missing_dir' -Recurse -Force`
+   `Remove-Item -LiteralPath '<TEMP>\defend_probe_missing_dir' -Recurse -Force`
    直接进 PowerShell 并报 `Cannot find path ... because it does not exist.`（exit 1）。
    根因在 `lib/index.js:1404`：
    `if (!toolNames.has(exec.name)) return next();`

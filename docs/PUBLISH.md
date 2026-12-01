@@ -7,10 +7,10 @@
 | GitHub 仓库 | ✅ https://github.com/jwcy-jy/dsh-redact-guard （public，default `main`） |
 | main + tag 推送 | ✅ tag `v0.1.1` → `fe32517` |
 | npm 发布 | ✅ `dsh-redact-guard@0.1.1`（maintainer `jycy_cy`，dist-tags `latest: 0.1.1`） |
-| 市场收录 PR | ✅ https://github.com/skillpie/dsh-plugins/pull/2 （open，mergeable，+16 −1） |
+| 市场收录 PR | ⚠️ https://github.com/skillpie/dsh-plugins/pull/2 —— **closed / merged=false**，2026-11-29T09:20:39Z 自行关闭，0 评论；线上 `plugins.json` 仍 10 条、无本插件 ⇒ **收录未完成** |
 
 发布件：`dsh-redact-guard@0.1.1`，tarball **15 files / 36.3 kB**。
-目录：`D:\deepseek-harness\dsh-redact-guard`（原名 `dsh-sec-redactor`，已改名）。
+目录：`<本仓库路径>`（原名 `dsh-sec-redactor`，已改名）。
 
 ---
 
@@ -63,7 +63,7 @@ this action`（见 https://gh.io/npm-gat-bypass2fa-deprecation）。
 后续发新版：
 
 ```powershell
-cd D:\deepseek-harness\dsh-redact-guard
+cd <本仓库路径>
 npm version patch          # 或 minor / major
 npm publish                # prepublishOnly 会先跑 npm test
 git push --follow-tags
