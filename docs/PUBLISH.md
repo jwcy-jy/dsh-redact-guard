@@ -5,11 +5,11 @@
 | 步骤 | 状态 |
 | --- | --- |
 | GitHub 仓库 | ✅ https://github.com/jwcy-jy/dsh-redact-guard （public，default `main`） |
-| main + tag 推送 | ✅ tag `v0.1.1` → `fe32517` |
-| npm 发布 | ✅ `dsh-redact-guard@0.1.1`（maintainer `jycy_cy`，dist-tags `latest: 0.1.1`） |
-| 市场收录 PR | ⚠️ https://github.com/skillpie/dsh-plugins/pull/2 —— **closed / merged=false**，2026-11-29T09:20:39Z 自行关闭，0 评论；线上 `plugins.json` 仍 10 条、无本插件 ⇒ **收录未完成** |
+| main + tag 推送 | ✅ tag `v0.1.2` → `c2cd153` |
+| npm 发布 | ⚠️ npm 上仍为 `0.1.1`（maintainer `jycy_cy`，dist-tags `latest: 0.1.1`）；`0.1.2` 已在仓库就绪，本机无 npm token，待发布 |
+| 市场收录 PR | 🟡 https://github.com/skillpie/dsh-plugins/pull/3 —— **open / mergeable=true**，+16 −0，仅改 `entries`；旧 PR #2 已于 2026-11-29T09:20:39Z 自行关闭，线上 `plugins.json` 仍 10 条、无本插件 ⇒ **等维护者合并** |
 
-发布件：`dsh-redact-guard@0.1.1`，tarball **15 files / 36.3 kB**。
+发布件：`dsh-redact-guard@0.1.1`，tarball **15 files / 36.3 kB**；`0.1.2` 待发布，tarball **15 files / 37.5 kB**。
 目录：`<本仓库路径>`（原名 `dsh-sec-redactor`，已改名）。
 
 ---
@@ -20,7 +20,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 版本 | `0.1.1` |
+| 版本 | `0.1.1`（npm 上）；`0.1.2` 已就绪待发布 |
 | shasum | `5efaf62ea25006927aa8ef3c32225635cf186083` |
 | integrity | `sha512-c6tdQ+QA2JuGTXEJRtPRjdS2x+lwlL8zrXOEKPsXTW/VjuTUSlLXQRVsU7oZnsxoNs6bJdCFWD2G7b92fdAaoA==` |
 | 体积 | 36.3 kB packed / 15 files |
@@ -80,7 +80,7 @@ git push --follow-tags
 | --- | --- |
 | 可见性 | public |
 | default branch | `main` |
-| tag | `v0.1.1` → `fe32517` |
+| tag | `v0.1.2` → `c2cd153`（`v0.1.1` → `fe32517`） |
 | git 身份 | `jwcy-jy <338429255+jwcy-jy@users.noreply.github.com>` |
 
 > 本机 `git clone/fetch` 到 github.com 时常被 reset（`Recv failure: Connection was
@@ -107,12 +107,13 @@ git push --follow-tags
 | `category` | 可选 | 见下 |
 | `descriptionEn` / `stars` / `downloads` / `icon` / `screenshots` | 自动 | 由 `dsh-plugins-plugin/scripts/enrich.mjs` 补齐 |
 
-现有 10 条 entry 的 `category` 取值：`model` / `remote` / `skill` / `mail` /
-`database` / `git` / `browser` / `terminal` / `productivity` / `session`。
+现有 10 条 entry 的 `category` 实测取值：`model` / `remote` / `skill` / `tools` /
+`git` / `browser` / `ui` / `workflow` / `session`，另有一条留空。
 本插件用 **`security`**（首个该分类，若对方不收新分类就退到 `session`）。
 
-**已提交**：PR https://github.com/skillpie/dsh-plugins/pull/2
-（`head: jwcy-jy:main` → `base: skillpie:main`，1 commit，+16 −1，mergeable）。
+**已提交**：PR https://github.com/skillpie/dsh-plugins/pull/3
+（`head: jwcy-jy:main` → `base: skillpie:main`，1 commit，+16 −0，mergeable，open）。
+上一版 PR #2 已于 2026-11-29T09:20:39Z 由我自己误关，fork 一并删除，本次重新 fork 后重提。
 
 待贴入的条目对象在 **`docs/skillpie-entry.json`**（含 `$comment`，贴之前删掉）。
 
