@@ -4,6 +4,28 @@ All notable changes to `dsh-redact-guard` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.1.2] - 2026-12-01
+
+### Fixed
+
+- Documentation no longer contains host-specific absolute paths. Every
+  machine-specific path under the maintainer's local checkout and DSH
+  profile directories — in `README.md`, `docs/PUBLISH.md` and
+  `docs/hook-order-vs-defend.md` — was replaced with a placeholder
+  (`<本仓库路径>`, `<PROFILE_DIR>`, `<TEMP>`, `<你的 DSH profile 目录>`).
+  These paths leaked the maintainer's local directory layout into the
+  published tarball; the plugin code itself was never affected.
+- `docs/PUBLISH.md` reported the skillpie market PR as `open`; it had in fact
+  been closed without merging, and the curated `plugins.json` still does not
+  list this plugin. The status line now says so.
+
+### Added
+
+- `.gitignore` now also covers `*.pem`, `*.key`, `*.p12`, `*.pfx`,
+  `config.local.json`, `.audit/` and `logs/`.
+
 ## [0.1.1] - 2026-11-29
 
 ### Added
